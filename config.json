@@ -1,17 +1,9 @@
 {
-  "version": {
-    "min": "26.6.27"
-  },
   "dns": {
     "servers": [
       {
         "address": "fakedns",
-        "domains": [
-          "domain:ir",
-          "geosite:private",
-          "geosite:category-ir",
-          "full:challenges.cloudflare.com"
-        ]
+        "domains": ["domain:ir", "geosite:private", "geosite:category-ir", "full:challenges.cloudflare.com"]
       },
       {
         "address": "https://cloudflare-dns.com/dns-query",
@@ -21,12 +13,7 @@
       },
       {
         "address": "localhost",
-        "domains": [
-          "domain:ir",
-          "geosite:private",
-          "geosite:category-ir",
-          "full:challenges.cloudflare.com"
-        ],
+        "domains": ["domain:ir", "geosite:private", "geosite:category-ir", "full:challenges.cloudflare.com"],
         "finalQuery": true
       }
     ],
@@ -39,109 +26,31 @@
   },
   "routing": {
     "domainStrategy": "IPOnDemand",
-    "domainMatcher": "hybrid",
     "rules": [
-      {
-        "outboundTag": "tcp-fragment-tls",
-        "inboundTag": ["no-filter-dns"]
-      },
-      {
-        "outboundTag": "dns-out",
-        "port": 53
-      },
-      {
-        "network": "tcp",
-        "outboundTag": "tcp-direct",
-        "domain": [
-          "domain:ir",
-          "geosite:private",
-          "geosite:category-ir"
-        ]
-      },
-      {
-        "network": "udp",
-        "outboundTag": "udp-direct",
-        "domain": [
-          "domain:ir",
-          "geosite:private",
-          "geosite:category-ir"
-        ]
-      },
-      {
-        "ip": ["10.10.34.0/24", "2001:4188:2:600::/64"],
-        "outboundTag": "block"
-      },
-      {
-        "network": "tcp",
-        "outboundTag": "tcp-direct",
-        "ip": ["geoip:private", "geoip:ir"]
-      },
-      {
-        "network": "udp",
-        "outboundTag": "udp-direct",
-        "ip": ["geoip:private", "geoip:ir"]
-      },
-      {
-        "outboundTag": "block",
-        "protocol": ["quic"],
-        "ip": ["0.0.0.0/0", "::/0"],
-        "network": "udp"
-      },
-      {
-        "port": "443",
-        "outboundTag": "block",
-        "ip": ["0.0.0.0/0", "::/0"],
-        "network": "udp"
-      },
-      {
-        "network": "udp",
-        "outboundTag": "udp-direct",
-        "ip": ["0.0.0.0/0", "::/0"]
-      },
-      {
-        "outboundTag": "tcp-fragment-tls",
-        "protocol": ["tls"],
-        "ip": ["0.0.0.0/0", "::/0"],
-        "network": "tcp"
-      },
-      {
-        "port": "443",
-        "outboundTag": "tcp-fragment-tls",
-        "ip": ["0.0.0.0/0", "::/0"],
-        "network": "tcp"
-      },
-      {
-        "network": "tcp",
-        "outboundTag": "tcp-fragment",
-        "ip": ["0.0.0.0/0", "::/0"]
-      },
-      {
-        "outboundTag": "block",
-        "port": "0-65535"
-      }
+      { "outboundTag": "tcp-fragment-tls", "inboundTag": ["no-filter-dns"] },
+      { "outboundTag": "dns-out", "port": 53 },
+      { "network": "tcp", "outboundTag": "tcp-direct", "domain": ["domain:ir", "geosite:private", "geosite:category-ir"] },
+      { "network": "udp", "outboundTag": "udp-direct", "domain": ["domain:ir", "geosite:private", "geosite:category-ir"] },
+      { "ip": ["10.10.34.0/24", "2001:4188:2:600::/64"], "outboundTag": "block" },
+      { "network": "tcp", "outboundTag": "tcp-direct", "ip": ["geoip:private", "geoip:ir"] },
+      { "network": "udp", "outboundTag": "udp-direct", "ip": ["geoip:private", "geoip:ir"] },
+      { "outboundTag": "block", "protocol": ["quic"], "ip": ["0.0.0.0/0", "::/0"], "network": "udp" },
+      { "port": "443", "outboundTag": "block", "ip": ["0.0.0.0/0", "::/0"], "network": "udp" },
+      { "network": "udp", "outboundTag": "udp-direct", "ip": ["0.0.0.0/0", "::/0"] },
+      { "outboundTag": "tcp-fragment-tls", "protocol": ["tls"], "ip": ["0.0.0.0/0", "::/0"], "network": "tcp" },
+      { "port": "443", "outboundTag": "tcp-fragment-tls", "ip": ["0.0.0.0/0", "::/0"], "network": "tcp" },
+      { "network": "tcp", "outboundTag": "tcp-fragment", "ip": ["0.0.0.0/0", "::/0"] },
+      { "outboundTag": "block", "port": "0-65535" }
     ]
   },
   "inbounds": [
     {
-      "sniffing": {
-        "enabled": true,
-        "destOverride": ["fakedns", "tls", "http", "quic"],
-        "routeOnly": false
-      },
-      "streamSettings": {
-        "sockopt": {
-          "tcpKeepAliveIdle": 11,
-          "tcpKeepAliveInterval": 1
-        }
-      },
-      "port": 1080,
-      "settings": {
-        "udp": true,
-        "auth": "noauth"
-      },
+      "sniffing": { "enabled": true, "destOverride": ["fakedns", "tls", "http", "quic"], "routeOnly": false },
+      "streamSettings": { "sockopt": { "tcpKeepAliveIdle": 11, "tcpKeepAliveInterval": 1 } },
+      "port": 10808,
+      "settings": { "udp": true, "auth": "noauth" },
       "protocol": "socks",
-      "listen": "127.0.0.1",
-      "tag": "mixed-in"
+      "listen": "127.0.0.1"
     }
   ],
   "outbounds": [
@@ -153,30 +62,18 @@
       "tag": "tcp-direct",
       "protocol": "direct",
       "streamSettings": {
-        "sockopt": {
-          "domainStrategy": "ForceIP",
-          "happyEyeballs": {
-            "tryDelayMs": 300,
-            "prioritizeIPv6": true,
-            "maxConcurrentTry": 20,
-            "interleave": 2
-          }
-        }
+        "sockopt": { "domainStrategy": "ForceIP", "happyEyeballs": { "tryDelayMs": 300, "prioritizeIPv6": true, "maxConcurrentTry": 20, "interleave": 2 } }
       }
     },
     {
       "tag": "udp-direct",
       "protocol": "direct",
-      "settings": {
-        "targetStrategy": "ForceIPv6v4"
-      }
+      "settings": { "targetStrategy": "ForceIPv6v4" }
     },
     {
       "tag": "dns-out",
       "protocol": "dns",
-      "settings": {
-        "userLevel": 1
-      }
+      "settings": { "userLevel": 1 }
     },
     {
       "tag": "tcp-fragment",
@@ -186,24 +83,11 @@
           "tcp": [
             {
               "type": "fragment",
-              "settings": {
-                "lengths": ["1"],
-                "delays": ["1"],
-                "maxSplit": "419",
-                "packets": "1-1"
-              }
+              "settings": { "lengths": ["1"], "delays": ["1"], "maxSplit": "419", "packets": "1-1" }
             }
           ]
         },
-        "sockopt": {
-          "domainStrategy": "ForceIP",
-          "happyEyeballs": {
-            "tryDelayMs": 300,
-            "prioritizeIPv6": true,
-            "maxConcurrentTry": 20,
-            "interleave": 2
-          }
-        }
+        "sockopt": { "domainStrategy": "ForceIP", "happyEyeballs": { "tryDelayMs": 300, "prioritizeIPv6": true, "maxConcurrentTry": 20, "interleave": 2 } }
       }
     },
     {
@@ -214,47 +98,21 @@
           "tcp": [
             {
               "type": "fragment",
-              "settings": {
-                "lengths": ["5", "1"],
-                "delays": ["0"],
-                "maxSplit": "0",
-                "packets": "tlshello"
-              }
+              "settings": { "lengths": ["5", "1"], "delays": ["0"], "maxSplit": "0", "packets": "tlshello" }
             },
             {
               "type": "fragment",
-              "settings": {
-                "lengths": ["43", "1"],
-                "delays": ["1"],
-                "maxSplit": "522",
-                "packets": "1-1"
-              }
+              "settings": { "lengths": ["43", "1"], "delays": ["1"], "maxSplit": "522", "packets": "1-1" }
             }
           ]
         },
-        "sockopt": {
-          "domainStrategy": "ForceIP",
-          "happyEyeballs": {
-            "tryDelayMs": 300,
-            "prioritizeIPv6": true,
-            "maxConcurrentTry": 20,
-            "interleave": 2
-          }
-        }
+        "sockopt": { "domainStrategy": "ForceIP", "happyEyeballs": { "tryDelayMs": 300, "prioritizeIPv6": true, "maxConcurrentTry": 20, "interleave": 2 } }
       }
     }
   ],
   "policy": {
     "levels": {
-      "0": {
-        "uplinkOnly": 0,
-        "downlinkOnly": 0
-      },
-      "1": {
-        "uplinkOnly": 0,
-        "downlinkOnly": 0,
-        "connIdle": 12
-      }
+      "1": { "uplinkOnly": 0, "downlinkOnly": 0, "connIdle": 12 }
     }
   }
 }
